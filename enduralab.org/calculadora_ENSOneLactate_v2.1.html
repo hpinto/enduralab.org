@@ -8,7 +8,7 @@
     <link rel="icon" type="image/jpeg" href="Logo1_Dark_Icono.jpg">
     <link rel="apple-touch-icon" href="Logo1_Dark_Icono.jpg">
     <meta property="og:title" content="EnduraLAB - Calculadora ENS One Lactate v2.1">
-    <meta property="og:description" content="Calculadora de dosificación para el sistema unificado ENS One Lactate v2.1 (Ratio 2:1 hipotónico, sin espesantes).">
+    <meta property="og:description" content="Calculadora de dosificación para el sistema unificado ENS One Lactate v2.1 (Ratio 2:1 hipotónico, libre de espesantes).">
     <meta property="og:image" content="Compartir.jpg">
     <meta name="theme-color" content="#0b0c10">
 </head>
@@ -20,7 +20,7 @@
                 <img src="Logo1_Dark.png" alt="EnduraLab" style="height: 28px; width: auto; display: block;">
             </a>
             <h1><span class="txt-calc">Calculadora </span><span class="txt-elg">ENS One </span><span class="txt-lac">Lactate v2.1</span></h1>
-            <p class="lead">Configura tu estrategia de nutrición e hidratación por hora utilizando la fórmula unificada ENS One Lactate v2.1 (ratio 2:1 hipotónico, sodio corregido con citrato y libre de espesantes). Los resultados representan las dosis exactas para toda tu sesión o carrera.</p>
+            <p class="lead">Configura tu estrategia de nutrición e hidratación por hora utilizando la fórmula unificada ENS One Lactate v2.1 (ratio 2:1 hipotónico, pH tamponado y libre de espesantes). Los resultados representan las dosis exactas para toda tu sesión o carrera.</p>
         </div>
     </header>
 
@@ -67,7 +67,7 @@
                     <h3><span class="txt-eld">Modo Hidratación</span></h3>
                     <p>Disolver <span class="result-value" id="eldPowder">40</span> <span class="result-unit">g de ENS One Lactate v2.1</span></p>
                     <p>en <span class="result-value" id="eldWater">500</span> <span class="result-unit">ml de agua</span></p>
-                    <small style="display:block; margin-top:10px; color:var(--text-muted); font-size:0.75rem;">* Solución hipotónica (~254 mOsm/L · 790 mg Na/L), ultra fluida y libre de espesantes.</small>
+                    <small style="display:block; margin-top:10px; color:var(--text-muted); font-size:0.75rem;">* Solución hipotónica (~254 mOsm/L · ~790 mg Na/L), ultra fluida y libre de espesantes.</small>
                 </div>
 
                 <div class="result-card elg">
@@ -79,7 +79,7 @@
                         <span style="color: var(--text-muted);">Volumen total estimado en el envase:</span>
                         <strong style="color: #fff; font-size: 1.1rem;"><span id="volumenTotalGel">0</span> ml</strong>
                     </p>
-                    <small style="display:block; margin-top:10px; color:var(--text-muted); font-size:0.75rem;">* Concentrado fluido sin espesantes (pH ~4,4–4,7). Acompañar cada sorbo con agua para dilución isotónica in vivo.</small>
+                    <small style="display:block; margin-top:10px; color:var(--text-muted); font-size:0.75rem;">* Concentrado fluido sin espesantes y de pH suave. Acompañar cada sorbo con agua para favorecer la dilución isotónica in vivo.</small>
                 </div>
             </div>
 
@@ -92,11 +92,11 @@
         const targetTimeInput = document.getElementById('targetTime');
         const texturaGelInput = document.getElementById('texturaGel');
 
-        // CONSTANTES ACTUALIZADAS PARA ENS ONE LACTATE v2.1 (Módulo base 1.613,4 g | Ratio 2:1 | Sin pectina ni ácido cítrico)
-        const CHO_PURITY = 0.92971;         // 92,97% de carbohidratos puros (1.500 g CHO / 1.613,4 g)
-        const SODIUM_PER_GRAM = 0.009875;   // 9,875 mg de sodio elemental por gramo de polvo (56,7 g citrato + 6,7 g NaCl)
-        const LACTATE_PER_GRAM = 0.03099;   // 3,099% de masa corresponde a la matriz de Ácido Láctico 60% con Ca (50 g / 1.613,4 g)
-        const HYDRO_POWDER_PER_ML = 0.08;   // 40 g de polvo por cada 500 ml de agua (80 g/L -> ~254 mOsm/L)
+        // Constantes nutricionales ENS One Lactate v2.1
+        const CHO_PURITY = 0.9297;        // Fracción de carbohidratos disponibles
+        const SODIUM_PER_GRAM = 0.00988;  // Sodio elemental por gramo de producto
+        const LACTATE_PER_GRAM = 0.0310;  // Aporte de matriz de lactato por gramo de producto
+        const HYDRO_POWDER_PER_ML = 0.08; // Concentración estándar de hidratación (80 g/L)
 
         function calculate() {
             const targetCho = parseFloat(targetChoInput.value);
@@ -157,10 +157,10 @@
             const totalPowderReal = eldPowderTotal + elgPowderTotal;
             const totalChoReal = totalPowderReal * CHO_PURITY;
             const totalSodiumReal = totalPowderReal * SODIUM_PER_GRAM * 1000;
-            const totalLactateReal = totalPowderReal * LACTATE_PER_GRAM; // Gramos de matriz de Ácido Láctico 60% con Ca
+            const totalLactateReal = totalPowderReal * LACTATE_PER_GRAM;
             const totalWaterReal = eldWaterTotal + elgWaterTotal;
 
-            // 4. VOLUMEN TOTAL DEL ENVASE (Volumen parcial específico de carbohidratos en solución ~0,62 ml/g + agua)
+            // 4. VOLUMEN TOTAL DEL ENVASE (Estimación física en solución acuosa)
             const volumenTotalFinal = elgPowderTotal > 0 ? Math.round((elgPowderTotal * 0.62) + elgWaterTotal) : 0;
 
             // 5. RENDERIZADO EN INTERFAZ
